@@ -46,7 +46,7 @@ These are results of the code on invented data, not market facts:
 - **Devices, not people.** Reach and frequency are per device ID. There is no co-viewing step here (ctv-planner-it does that) and no cross-device identity.
 - **Simple bot rule.** One fixed threshold (> 20 impressions on one day). Real invalid-traffic detection uses many more signals (IP, user agent, timing, lists).
 - **ID resets are only measured, not fixed.** Without other signals (IP, household graph) they cannot be undone from the logs.
-- **HyperLogLog is an estimate.** DuckDB's `approx_count_distinct` is shown next to the exact count; in the example report and in CI it is off by up to about 7%. It is faster on huge tables, but not a number to bill on.
+- **HyperLogLog is an estimate.** DuckDB's `approx_count_distinct` is shown next to the exact count; it is off by 1–5% in the example report and by up to about 15% on the small test data in CI. It is faster on huge tables, but not a number to bill on.
 - **Simplified schema.** No auction or price fields, no user agent or IP, no viewability, one flight with fixed dates.
 
 ## Run it
